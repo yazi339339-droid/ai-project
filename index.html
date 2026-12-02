@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 新聞摘要與分析工具 - 作品頁</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; max-width: 820px; margin: 40px auto; padding: 0 20px; color: #24292f; }
+    h1 { border-bottom: 2px solid #d0d7de; padding-bottom: 10px; }
+    h2 { margin-top: 32px; border-bottom: 1px solid #d0d7de; padding-bottom: 6px; color: #0969da; }
+    pre { background: #f6f8fa; padding: 14px; border-radius: 6px; overflow-x: auto; border: 1px solid #d0d7de; }
+    code { font-family: Consolas, Monaco, monospace; }
+    .card { background: #f6f8fa; padding: 16px; border-radius: 8px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>📰 AI 新聞摘要與分析工具（AI News Summarizer）</h1>
+  <p>本專案使用 Python 與 Google Gemini API 開發，結合 Pydantic 結構化輸出，將新聞文字自動解析為標準 JSON 格式。</p>
+
+  <h2>1. 做了什麼</h2>
+  <ul>
+    <li><strong>專案主題：</strong>新聞自動化分析與重點摘要工具。</li>
+    <li><strong>使用模型：</strong>Google Gemini API（<code>google-genai</code> SDK，使用 <code>gemini-3.5-flash</code> 模型）。</li>
+    <li><strong>核心技術能力：</strong>使用 <strong>結構化輸出（Structured Outputs）</strong>，透過 Pydantic 定義資料模型，確保回傳嚴格的 JSON 格式（包含標題、分類、摘要與 3 個關鍵字）。</li>
+  </ul>
+
+  <h2>2. 怎麼執行</h2>
+  <p>本專案使用 <code>uv</code> 管理 Python 環境與依賴套件，請依序執行以下指令：</p>
+  <pre><code># 1. 下載專案並進入資料夾
+git clone https://github.com/yazi339339-droid/ai-project.git
+cd ai-project
+
+# 2. 使用 uv 安裝依賴套件
+uv sync
+
+# 3. 設定環境變數（建立 .env 檔案並填入 API Key）
+echo "GEMINI_API_KEY=你的API金鑰" > .env
+
+# 4. 執行主程式
+uv run main.py</code></pre>
+
+  <h2>3. 執行結果</h2>
+  <div class="card">
+    <p><strong>輸入新聞範例：</strong></p>
+    <p><code>"AI models are advancing rapidly and changing the tech industry."</code></p>
+    <p><strong>終端機實際輸出結果：</strong></p>
+    <pre><code>PS C:\Users\carri\ai-project> uv run main.py
+正在使用模型: gemini-3.5-flash
+--- 成功取得 AI 分析結果 ---
+{
+  "title": "Rapid Advancements in AI Models Reshape the Tech Industry",
+  "category": "Technology",
+  "summary": "Artificial intelligence models are progressing at an unprecedented pace, driving major transformations and innovations across the entire technology sector.",
+  "keywords": ["AI models", "Tech Industry", "Artificial Intelligence"]
+}</code></pre>
+  </div>
+
+  <h2>4. AI 使用說明</h2>
+  <ul>
+    <li><strong>使用了什麼工具：</strong>Google Gemini 對話助手。</li>
+    <li><strong>用在哪裡：</strong>協助規劃 Pydantic <code>NewsSummary</code> 資料結構欄位、撰寫 <code>google-genai</code> API 呼叫程式、設定 GitHub Actions 自動部署流程，以及生成作品頁 HTML 排版。</li>
+    <li><strong>自己修改或驗證了什麼：</strong>自行申請 <code>GEMINI_API_KEY</code> 並透過 <code>.env</code> 與 <code>.gitignore</code> 隔離金鑰避免外洩；在排錯過程中依據 API 回傳訊息將模型修正為可正常運作的 <code>gemini-3.5-flash</code>，並於本機終端機實際執行 <code>uv run main.py</code> 驗證 JSON 輸出格式與 GitHub Pages 部署結果。</li>
+  </ul>
+</body>
+</html>
