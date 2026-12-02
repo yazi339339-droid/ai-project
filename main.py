@@ -15,7 +15,7 @@ client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 def analyze_news(text: str):
     # 直接指定你清單裡有的最新可用模型
-    target_model = "gemini-3.8-flash"
+    target_model = "gemini-3.5-flash"
     print(f"正在使用模型: {target_model}")
 
     response = client.models.generate_content(
