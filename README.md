@@ -21,7 +21,7 @@
 
 ### 1. 複製儲存庫與環境準備
 
-```bash
+
 # 下載專案
 git clone [https://github.com/yazi339339-droid/ai-project.git](https://github.com/yazi339339-droid/ai-project.git)
 cd ai-project
